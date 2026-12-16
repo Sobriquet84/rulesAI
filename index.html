@@ -292,8 +292,8 @@ const TICK='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="
 
 const TIERS=`<div><p class="lab" style="margin-bottom:10px">What counts as sensitive?</p><div class="tiers">
  <div class="card tier tg"><span class="chip g"><i></i>Yes</span><h3>Public</h3><p class="small">Marketing content, public website copy, published info</p><p class="ans">Yes. No restrictions</p></div>
- <div class="card tier ty"><span class="chip y"><i></i>With conditions</span><h3>Internal / Confidential</h3><p class="small">Internal memos, process docs, project plans, non-sensitive PII</p><p class="ans">Only in Approved tools with an enterprise account. Redact where you can.</p></div>
- <div class="card tier tr"><span class="chip r"><i></i>No</span><h3>Sensitive / Restricted</h3><p class="small">Employee records, salary, address, birthdates, health data, discipline, legal advice, trade secrets, client-confidential data</p><p class="ans">No. Never put this into any AI tool</p></div></div></div>`;
+ <div class="card tier ty"><span class="chip y"><i></i>With conditions</span><h3>Internal / Confidential</h3><p class="small">Internal memos, process docs, project plans, non-sensitive PII</p><p class="ans">Only in Approved AI tools with an enterprise account. Redact where you can.</p></div>
+ <div class="card tier tr"><span class="chip r"><i></i>PIA required</span><h3>Sensitive / Restricted</h3><p class="small">Employee records, salary, address, birthdates, health data, discipline, legal advice, trade secrets, client-confidential data</p><p class="ans">Only in Approved AI tools with an approved Privacy Impact Assessment.</p></div></div></div>`;
 let uid=0;
 const seen=new Set();
 
@@ -318,10 +318,10 @@ const CH={
   {id:'rules',tag:'The Atlas non-negotiables',title:'Five rules. No guesswork.',teaser:'Use these as a quick check every time you work with an AI tool.',
    body:()=>rvWrap([
      rv('Work accounts only','<p class="ans">Do not use personal accounts for Atlas work. Do not use Atlas accounts for personal tasks.</p>',{n:1}),
-     rv('Protect information','<p class="ans">Never share sensitive or restricted information with any AI tool.</p>',{n:2}),
+     rv('Protect information','<p class="ans">Sensitive or restricted information should not go into an Approved AI tool unless a Privacy Impact Assessment has been completed. Never put it into any other AI tool.</p><p>See the <a href="https://atlashxm.workvivo.com/spaces/77362/pages/195726" target="_blank" rel="noopener">Privacy People Connect page</a> for more information.</p>',{n:2}),
      rv('Keep people decisions human','<p class="ans">AI must never make or drive personnel decisions.</p>',{n:3}),
      rv('Get approval for new uses','<p class="ans">Any new AI tool, agent, or integration must follow the TPRA process. If a use is not covered, do not assume it is permitted. Escalate to Risk &amp; Compliance (<a href="mailto:compliance@atlashxm.com">compliance@atlashxm.com</a>) before you proceed.</p>',{n:4}),
-     rv('Own the output','<p class="ans">You are accountable for the result. When unsure, contact Risk &amp; Compliance.</p>',{n:5})].join(''))
+     rv('Own the output','<p class="ans">You are accountable for the result. When unsure, contact Risk &amp; Compliance (<a href="mailto:compliance@atlashxm.com">compliance@atlashxm.com</a>) and the IT Help Desk (<a href="mailto:help@atlashxm.com">help@atlashxm.com</a>).</p>',{n:5})].join(''))
      +TIERS+`<div class="banner"><strong>Source of truth</strong><span>Read the Atlas AI Policy and AI Guidance for the full guardrails.</span></div>`},
   {id:'access',tag:'Get AI access',title:'How do I request AI access?',teaser:'All AI access requests are reviewed, with access determined by business justification and licence availability.',
    body:()=>`<div class="grid2">
@@ -331,10 +331,10 @@ const CH={
   {id:'checks',tag:'Pause before you proceed',title:'Four checks before you paste, connect or act.',teaser:'A useful stop-check for tasks that involve information, tools or consequential decisions.',
    body:()=>`<p class="lede" style="margin-bottom:-6px">Tap a question to see what to do.</p>`+rvWrap([
      rv('Am I signed into an approved Atlas work account?','<p class="ans">Use approved work accounts only.</p>'),
-     rv('Does this involve sensitive or restricted information?','<p class="ans">Do not share it with any AI tool.</p>'),
+     rv('Does this involve sensitive or restricted information?','<p class="ans">Stop unless a Privacy Impact Assessment has been completed and you are using an Approved AI tool. See the <a href="https://atlashxm.workvivo.com/spaces/77362/pages/195726" target="_blank" rel="noopener">Privacy People Connect page</a>.</p>'),
      rv('Is this a new use case, connection or agent?','<p class="ans">Follow the TPRA process and get approval first. Email <a href="mailto:help@atlashxm.com">help@atlashxm.com</a>.</p>'),
      rv('Could this influence a personnel decision?','<p class="ans">Keep the decision fully human.</p>')].join(''))
-     +`<div class="banner"><strong>If you are unsure</strong><span>Stop and ask Risk &amp; Compliance.</span></div>`}
+     +`<div class="banner"><strong>If you are unsure</strong><span>Stop and ask Risk &amp; Compliance and the IT Help Desk.</span></div>`}
  ]},
  prompting:{n:'02',nav:'Get better answers',short:'Prompting',tag:'Part two / Prompting',title:['Better answers','start here.'],
   home:'Prompts, examples, checks and resets.',
@@ -417,7 +417,7 @@ const CH={
    body:()=>`<p class="lede" style="margin-bottom:-6px">Tap a method to see an example or the limit that applies.</p>`+rvWrap([
      rv('<span class="small" style="display:block">Rules</span>Plain no-code automation','<p class="ans">Fixed and predictable steps.</p><p>A submitted form creates a row; a finished task sends a Teams notification.</p>'),
      rv('<span class="small" style="display:block">Assist</span>AI assistant','<p class="ans">AI drafts, summarises, extracts or suggests.</p><p>A person reviews the work, makes the decision and remains in control.</p>'),
-     rv('<span class="small" style="display:block">Act</span>Agent','<p class="ans">A system pursues a goal across defined steps.</p><p>Limited tools and permissions; unusual cases go back to a person.</p><p>Do not connect an agent to Atlas HXM systems, data, or client data without going through the required approval process first.</p><p>A custom GPT that others besides you will use must be registered by submitting a ticket to <a href="mailto:help@atlashxm.com">help@atlashxm.com</a>.</p>')].join(''),'three')
+     rv('<span class="small" style="display:block">Act</span>Agent','<p class="ans">A system pursues a goal across defined steps.</p><p>Limited tools and permissions; unusual cases go back to a person.</p><p>Do not connect an agent or automation to Atlas HXM systems, data, or client data without sending a request to <a href="mailto:help@atlashxm.com">help@atlashxm.com</a> and going through the required approval process first.</p><p>A custom GPT that others besides you will use must be registered by submitting a ticket to <a href="mailto:help@atlashxm.com">help@atlashxm.com</a>.</p>')].join(''),'three')
      +`<div class="banner"><strong>The decision rule</strong><span>If rules can do the job, do not add generative AI. Start by automating one useful step.</span></div>`},
   {id:'control',tag:'Automation / Control',title:'Keep a person in control where it matters.',teaser:'The higher the impact of an error, the stronger the review and approval should be.',
    body:()=>rvWrap([
